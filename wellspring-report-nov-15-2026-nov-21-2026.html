@@ -106,7 +106,7 @@ footer strong{color:rgba(255,255,255,.75);}
   <div class="rh-meta">
     <div class="rh-meta-item"><strong>Account</strong>Google Ads (Search)</div>
     <div class="rh-meta-item"><strong>Locations</strong>Troy + Clinton Twp, MI</div>
-    <div class="rh-meta-item"><strong>Google Ads Data</strong>Nov 15–17 only (partial export)</div>
+    <div class="rh-meta-item"><strong>Google Ads Data</strong>Nov 15–21 (full week · Google Ads API)</div>
     <div class="rh-meta-item"><strong>Consultation Data</strong>Nov 15–21 (complete)</div>
     <div class="rh-meta-item"><strong>Prepared by</strong>Rishabh B, Damco Digital</div>
   </div>
@@ -116,9 +116,9 @@ footer strong{color:rgba(255,255,255,.75);}
 
 <!-- DATA NOTE BANNER -->
 <div class="sd" style="margin-top:20px;"><span class="dot" style="background:var(--amber)"></span><h2>Data Note</h2></div>
-<div class="data-note">
-  <div class="data-note-icon">⚠️</div>
-  <div class="data-note-body"><strong>Google Ads performance data is partial for this week.</strong> The Google Ads Performance Report sheet has been updated to a new export format (campaign status/change history), which only contains data for <strong>Nov 15–17</strong> (3 of 7 days). Spend, impressions, clicks, and platform conversions shown below reflect those 3 days only. Consultation sheet data (all 7 leads) is complete and unaffected. Prior-week comparison uses the confirmed Nov 8–14 figures from the published report ($370 spend, 9 Google leads).</div>
+<div class="data-note" style="border-color:#2d7a4f;background:#f0faf4;">
+  <div class="data-note-icon">✅</div>
+  <div class="data-note-body"><strong>Updated with complete Google Ads API data.</strong> This report was originally published with partial 3-day data from a Google Sheets export. All campaign figures have been replaced with <strong>full 7-day data pulled directly from the Google Ads API</strong> (Nov 15–21). Consultation sheet data (all 7 leads) is unchanged.</div>
 </div>
 
 <!-- SECTION 1: KPI CARDS -->
@@ -144,27 +144,27 @@ footer strong{color:rgba(255,255,255,.75);}
     <div class="kd dn">↓ vs 89% prior week</div>
   </div>
   <div class="kpi">
-    <div class="kl">Partial Spend <span class="partial-badge">3 days</span></div>
-    <div class="kv">$106</div>
-    <div class="ks">Nov 15–17 only · full week unknown</div>
-    <div class="kd na">WoW N/A</div>
+    <div class="kl">Total Spend</div>
+    <div class="kv">$553</div>
+    <div class="ks">Full week · Google Ads API</div>
+    <div class="kd dn">↑ vs $370 prior week</div>
   </div>
   <div class="kpi">
-    <div class="kl">Platform Conv <span class="partial-badge">3 days</span></div>
-    <div class="kv">1</div>
-    <div class="ks">1 form + 1 call · partial</div>
-    <div class="kd na">WoW N/A</div>
+    <div class="kl">Platform Conv.</div>
+    <div class="kv">10</div>
+    <div class="ks">7 form + 3 DSA conv</div>
+    <div class="kd up">↑ vs 7 prior week</div>
   </div>
   <div class="kpi">
-    <div class="kl">CTR <span class="partial-badge">3 days</span></div>
-    <div class="kv">6.70%</div>
-    <div class="ks">Blended · 403 impressions</div>
+    <div class="kl">CTR (blended)</div>
+    <div class="kv">4.80%</div>
+    <div class="ks">130 clicks · 2,710 impressions</div>
     <div class="kd up">↑ vs 3.79% prior week</div>
   </div>
 </div>
 
 <!-- SECTION 2: CAMPAIGN TABLE + CHART -->
-<div class="sd"><span class="dot" style="background:var(--teal-mid)"></span><h2>Campaign Performance</h2><span class="tag">Nov 15–17 only (partial) · 3 of 7 days</span></div>
+<div class="sd"><span class="dot" style="background:var(--teal-mid)"></span><h2>Campaign Performance</h2><span class="tag">Nov 15–21 · Full week · Google Ads API</span></div>
 
 <div class="two-col">
   <div class="tbl-wrap">
@@ -176,20 +176,20 @@ footer strong{color:rgba(255,255,255,.75);}
       </thead>
       <tbody>
         <tr>
-          <td><strong>DSA</strong></td>
-          <td>269</td><td>17</td><td class="g">6.32%</td><td>$2.57</td><td>$43.76</td><td>1</td><td>0</td><td class="g">$43.76</td>
-        </tr>
-        <tr>
           <td><strong>Generic Search</strong></td>
-          <td>134</td><td>10</td><td class="g">7.46%</td><td>$6.22</td><td>$62.20</td><td>0</td><td>1</td><td class="m">—</td>
+          <td>2,082</td><td>101</td><td class="g">4.85%</td><td>$4.58</td><td>$462.23</td><td>7</td><td>6</td><td class="g">$66.03</td>
         </tr>
         <tr>
-          <td><strong>Regional Search</strong></td>
-          <td class="m">—</td><td class="m">—</td><td class="m">—</td><td class="m">—</td><td class="m">—</td><td class="m">—</td><td class="m">—</td><td class="m">—</td>
+          <td><strong>DSA</strong></td>
+          <td>625</td><td>28</td><td class="g">4.48%</td><td>$3.01</td><td>$84.20</td><td>3</td><td>0</td><td class="g">$28.07</td>
+        </tr>
+        <tr>
+          <td><strong>Brand Search</strong></td>
+          <td>3</td><td>1</td><td class="m">33.33%</td><td>$6.64</td><td>$6.64</td><td>0</td><td>1</td><td class="m">—</td>
         </tr>
         <tr style="background:#f5f0e8;font-weight:600;">
-          <td>TOTAL (3 days)</td>
-          <td>403</td><td>27</td><td>6.70%</td><td>$3.92</td><td>$105.96</td><td>1</td><td>1</td><td>$105.96</td>
+          <td>TOTAL (7 days)</td>
+          <td>2,710</td><td>130</td><td>4.80%</td><td>$4.25</td><td>$553.07</td><td>10</td><td>7</td><td>$55.31</td>
         </tr>
       </tbody>
     </table>
@@ -197,7 +197,7 @@ footer strong{color:rgba(255,255,255,.75);}
   <div class="card">
     <h3>4-Week Spend &amp; CPL Trend</h3>
     <canvas id="trendChart"></canvas>
-    <div style="font-size:10px;color:var(--mid);margin-top:8px;text-align:center;">* Nov 15–21 spend is partial (3-day data only)</div>
+    <div style="font-size:10px;color:var(--mid);margin-top:8px;text-align:center;">All figures from Google Ads API · full 7-day coverage</div>
   </div>
 </div>
 
@@ -315,18 +315,18 @@ footer strong{color:rgba(255,255,255,.75);}
   new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: ['Oct 11–17','Nov 1–7','Nov 8–14','Nov 15–21*'],
+      labels: ['Oct 11–17','Nov 1–7','Nov 8–14','Nov 15–21'],
       datasets: [
         {
           label: 'Spend ($)',
-          data: [538, 522, 370, 106],
+          data: [538, 522, 370, 553],
           backgroundColor: ['rgba(26,58,58,.7)','rgba(26,58,58,.7)','rgba(26,58,58,.7)','rgba(201,168,76,.8)'],
           borderRadius: 4,
           yAxisID: 'y'
         },
         {
           label: 'CPL ($)',
-          data: [135, 131, 41, null],
+          data: [135, 131, 53, 55],
           type: 'line',
           borderColor: '#c9a84c',
           backgroundColor: 'transparent',

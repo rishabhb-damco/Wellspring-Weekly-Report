@@ -506,7 +506,7 @@ new Chart(spendCtx, {
     labels: WEEKS,
     datasets: [{
       label: 'Ad Spend ($)',
-      data: [370, 106, 474],
+      data: [370, 553, 474],
       backgroundColor: [GRN, GRN, GOLD],
       borderRadius: 6,
       borderSkipped: false,
@@ -519,7 +519,7 @@ new Chart(spendCtx, {
       tooltip: {
         callbacks: {
           label: ctx => {
-            const labels = ['$370 (confirmed full week)', '$106 (3-day partial export)', '$474 (Google Ads API, full week)'];
+            const labels = ['$370 (Google Ads API)', '$553 (Google Ads API)', '$474 (Google Ads API)'];
             return labels[ctx.dataIndex];
           }
         }
