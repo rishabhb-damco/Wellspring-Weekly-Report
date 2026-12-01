@@ -195,17 +195,17 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Total Ad Spend</div>
-        <div class="kpi-value"><span class="kpi-unit">$</span>267</div>
-        <div class="kpi-change neutral">4-day partial export</div>
+        <div class="kpi-value"><span class="kpi-unit">$</span>474</div>
+        <div class="kpi-change neutral">Full 7-day &middot; Google Ads API</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Cost Per Lead (Google)</div>
-        <div class="kpi-value"><span class="kpi-unit">$</span>53</div>
-        <div class="kpi-change neutral">$267 &divide; 5 Google leads</div>
+        <div class="kpi-value"><span class="kpi-unit">$</span>95</div>
+        <div class="kpi-change neutral">$474 &divide; 5 CRM-confirmed leads</div>
       </div>
     </div>
     <div class="notice-banner">
-      <strong>Data Coverage Note &mdash; Google Ads export covers 4 of 7 days</strong> (Nov 22, 24, 25, 28). Nov 23 (Sunday), Nov 26 (Wednesday), and Nov 27 (Thanksgiving Thursday) are absent from the export &mdash; consistent with the change-history format seen in prior weeks, which only logs days where account changes were made. <strong>Consultation CRM is complete for all 8 leads.</strong> Treat the spend and CPL figures as a minimum floor, not a full-week total. The 5 Google Ads conversions logged in the platform align 1:1 with the 5 Google-sourced leads in the CRM, confirming tracking integrity.
+      <strong>Data source: Google Ads API (complete 7-day coverage).</strong> From this report, campaign figures are pulled directly via the Google Ads API &mdash; giving full coverage for all active campaigns. The prior Google Sheets export used a change-history format that only logged days with account changes, causing underreporting. <strong>Consultation CRM is complete for all 8 leads.</strong> Note: Google Ads platform records 9 conversions; CRM shows 5 Google-attributed leads. The gap of 4 likely reflects phone-call or micro-conversion events counted separately by the pixel &mdash; worth auditing conversion actions in Google Ads.
     </div>
   </section>
 
@@ -220,7 +220,7 @@
         <thead>
           <tr>
             <th>Campaign</th>
-            <th class="num">Days in Export</th>
+            <th class="num">Source</th>
             <th class="num">Impressions</th>
             <th class="num">Clicks</th>
             <th class="num">CTR</th>
@@ -234,56 +234,44 @@
         <tbody>
           <tr>
             <td><span class="camp-badge camp-generic">Generic Search</span></td>
-            <td class="num">4 / 7</td>
-            <td class="num">1,251</td>
-            <td class="num">46</td>
-            <td class="num">3.68%</td>
-            <td class="num">$5.81</td>
-            <td class="num">$267.31</td>
-            <td class="num">5</td>
+            <td class="num">API</td>
+            <td class="num">1,972</td>
+            <td class="num">75</td>
+            <td class="num">3.81%</td>
+            <td class="num">$5.61</td>
+            <td class="num">$420.83</td>
+            <td class="num">9</td>
             <td class="num">1</td>
-            <td class="num">$53.46</td>
+            <td class="num">$46.76</td>
           </tr>
-          <tr class="muted">
+          <tr>
             <td><span class="camp-badge camp-dsa">DSA</span></td>
-            <td class="num">— / 7</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">$0.00</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-          </tr>
-          <tr class="muted">
-            <td><span class="camp-badge camp-brand">Brand Search</span></td>
-            <td class="num">— / 7</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">$0.00</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num">—</td>
+            <td class="num">API</td>
+            <td class="num">445</td>
+            <td class="num">24</td>
+            <td class="num">5.39%</td>
+            <td class="num">$2.20</td>
+            <td class="num">$52.91</td>
+            <td class="num">0</td>
+            <td class="num">2</td>
+            <td class="num">&mdash;</td>
           </tr>
           <tr class="total-row">
             <td>Total (Nov 22–28)</td>
-            <td class="num">4 / 7</td>
-            <td class="num">1,251</td>
-            <td class="num">46</td>
-            <td class="num">3.68%</td>
-            <td class="num">$5.81</td>
-            <td class="num">$267.31</td>
-            <td class="num">5</td>
-            <td class="num">1</td>
-            <td class="num">$53.46</td>
+            <td class="num">API</td>
+            <td class="num">2,417</td>
+            <td class="num">99</td>
+            <td class="num">4.10%</td>
+            <td class="num">$4.79</td>
+            <td class="num">$473.74</td>
+            <td class="num">9</td>
+            <td class="num">3</td>
+            <td class="num">$52.64</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="footnote">DSA and Brand Search show no rows in this export. For DSA, confirm in Google Ads whether the campaign was paused, budget-exhausted, or simply had no account changes logged during this period (which would exclude it from the change-history export format).</p>
+    <p class="footnote">Data sourced directly from Google Ads API (GAQL), covering the full Nov 22–28 period. CPL in the total row ($52.64) is based on 9 platform-tracked conversions. CRM-based CPL is $94.75 ($473.74 &divide; 5 Google-attributed leads).</p>
   </section>
 
   <!-- CONSULTATION SUMMARY -->
@@ -480,11 +468,11 @@
       </li>
       <li class="obs-item">
         <div class="obs-icon obs-info">i</div>
-        <div class="obs-text"><strong>DSA campaign absent from this week's export.</strong> The DSA campaign (Damco_DSA_Wellspring_Ad_270226) has zero rows for Nov 22–28. The change-history export format only captures days where account-level changes were made &mdash; a campaign running on autopilot may appear blank even if active. Confirm in Google Ads whether DSA was paused, budget-capped, or simply had no manual changes this week.</div>
+        <div class="obs-text"><strong>DSA active but zero tracked conversions.</strong> DSA spent $52.91, generated 445 impressions and 24 clicks at a strong 5.39% CTR &mdash; higher than Generic Search (3.81%) &mdash; and logged 2 phone calls. However, 0 conversions were tracked by the platform. This suggests DSA is driving calls that the web conversion tag is not capturing. Worth verifying whether the call conversion action is correctly attributed to DSA or if call tracking is missing on its landing path.</div>
       </li>
       <li class="obs-item">
-        <div class="obs-icon obs-positive">&#10003;</div>
-        <div class="obs-text"><strong>Google Ads conversion tracking confirmed accurate.</strong> 5 conversions reported in the Google Ads platform align exactly with the 5 Google-sourced leads in the CRM (L1, L2, L5, L6, L8). This 1:1 match confirms the conversion tag is firing correctly and there is no double-counting or missed attribution.</div>
+        <div class="obs-icon obs-warning">&#9888;</div>
+        <div class="obs-text"><strong>Conversion discrepancy: 9 platform vs 5 CRM leads.</strong> Google Ads reports 9 conversions; the CRM shows 5 Google-attributed consultation leads. The gap of 4 likely reflects phone calls, repeat form submissions, or micro-conversions (page views, button clicks) counted alongside primary lead conversions. Recommend auditing the active conversion actions in Google Ads to ensure only consultation form submissions and confirmed calls count as primary conversions.</div>
       </li>
       <li class="obs-item">
         <div class="obs-icon obs-warning">&#9888;</div>
@@ -518,7 +506,7 @@ new Chart(spendCtx, {
     labels: WEEKS,
     datasets: [{
       label: 'Ad Spend ($)',
-      data: [370, 106, 267],
+      data: [370, 106, 474],
       backgroundColor: [GRN, GRN, GOLD],
       borderRadius: 6,
       borderSkipped: false,
@@ -531,7 +519,7 @@ new Chart(spendCtx, {
       tooltip: {
         callbacks: {
           label: ctx => {
-            const labels = ['$370 (confirmed full week)', '$106 (3-day partial)', '$267 (4-day partial)'];
+            const labels = ['$370 (confirmed full week)', '$106 (3-day partial export)', '$474 (Google Ads API, full week)'];
             return labels[ctx.dataIndex];
           }
         }
