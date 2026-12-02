@@ -1,164 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wellspring Weekly Report — Nov 22–28, 2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --green-deep: #1a3a2e;
-      --green-mid: #2d5a45;
-      --green-light: #4a7c5f;
-      --gold: #c9a96e;
-      --gold-light: #e8d5b0;
-      --cream: #fafaf8;
-      --cream-dark: #f5f3ef;
-      --border: #e0dbd4;
-      --text: #2d2d2d;
-      --text-muted: #6b6b6b;
-      --text-light: #999;
-      --white: #ffffff;
-      --scheduled: #2d7a4f;
-      --pending: #b87d2e;
-      --unknown: #888;
-      --declined: #c0392b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      color: var(--text);
-      background: var(--cream);
-      line-height: 1.6;
-    }
-
-    /* PASSWORD GATE */
-    #pw-gate {
-      position: fixed;
-      inset: 0;
-      background: var(--green-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.4s;
-    }
-    #pw-gate.hidden { opacity: 0; pointer-events: none; }
-    .pw-box {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 48px 40px;
-      width: 340px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .pw-logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--green-deep); letter-spacing: 0.5px; }
-    .pw-sub { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; margin-bottom: 32px; }
-    .pw-label { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
-    .pw-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 16px; font-family: 'DM Sans', sans-serif; outline: none; text-align: center; letter-spacing: 4px; transition: border-color 0.2s; }
-    .pw-input:focus { border-color: var(--green-mid); }
-    .pw-btn { margin-top: 16px; width: 100%; padding: 13px; background: var(--green-deep); color: white; border: none; border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s; }
-    .pw-btn:hover { background: var(--green-mid); }
-    .pw-error { color: #c0392b; font-size: 13px; margin-top: 10px; min-height: 20px; }
-    .pw-footer { margin-top: 24px; font-size: 11px; color: var(--text-light); }
-
-    /* HEADER */
-    .report-header { background: var(--green-deep); color: white; padding: 48px 60px 44px; }
-    .header-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px; }
-    .header-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 600; line-height: 1.1; margin-bottom: 6px; }
-    .header-subtitle { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 4px; }
-    .header-meta { margin-top: 24px; display: flex; gap: 32px; font-size: 13px; color: rgba(255,255,255,0.75); flex-wrap: wrap; }
-
-    /* MAIN */
-    .main { max-width: 1100px; margin: 0 auto; padding: 48px 40px; }
-
-    /* SECTION */
-    .section { margin-bottom: 48px; }
-    .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .section-number { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 400; color: var(--gold); }
-    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--green-deep); }
-
-    /* KPI CARDS */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    @media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 24px 20px; position: relative; overflow: hidden; }
-    .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
-    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 10px; }
-    .kpi-value { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; color: var(--green-deep); line-height: 1; }
-    .kpi-unit { font-size: 18px; font-weight: 400; margin-right: 2px; }
-    .kpi-change { margin-top: 8px; font-size: 12px; }
-    .kpi-change.up { color: #2d7a4f; }
-    .kpi-change.down { color: #c0392b; }
-    .kpi-change.neutral { color: var(--text-muted); }
-
-    /* NOTICE */
-    .notice-banner { background: #fff8ed; border: 1px solid #f0d9a0; border-left: 4px solid var(--gold); border-radius: 8px; padding: 16px 20px; margin-bottom: 32px; font-size: 13px; color: #7a5c1e; line-height: 1.6; }
-    .notice-banner strong { color: #5a3f10; }
-
-    /* TABLES */
-    .table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .data-table th { text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); background: var(--cream-dark); border-bottom: 1px solid var(--border); font-weight: 500; }
-    .data-table th.num { text-align: right; }
-    .data-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr.total-row td { font-weight: 600; background: var(--cream-dark); border-top: 2px solid var(--border); border-bottom: none; }
-    .data-table tr.muted td { color: var(--text-light); font-style: italic; }
-    .lead-table td { padding: 11px 14px; vertical-align: top; }
-
-    /* BADGES */
-    .camp-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
-    .camp-generic { background: #e8f4f0; color: #1a6644; }
-    .camp-dsa { background: #eef2ff; color: #3a52d4; }
-    .camp-brand { background: #fce8ff; color: #8a2baa; }
-
-    .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
-    .status-yes { background: #e6f5ec; color: var(--scheduled); }
-    .status-pending { background: #fff3e0; color: var(--pending); }
-    .status-no { background: #fdecea; color: var(--declined); }
-    .status-unknown { background: #f0f0f0; color: var(--unknown); }
-
-    .source-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
-    .source-google { background: #e8f4f0; color: #1a6644; }
-    .source-external { background: #fff3e0; color: #b06b1a; }
-    .source-internal { background: #eef2ff; color: #3a52d4; }
-
-    /* GRIDS */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 768px) { .three-col { grid-template-columns: 1fr; } }
-
-    /* SUMMARY CARD */
-    .summary-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-    .summary-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 12px; }
-    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 8px; }
-    .summary-row:last-child { margin-bottom: 0; }
-    .summary-row-val { font-weight: 600; color: var(--green-deep); }
-
-    /* CHART */
-    .chart-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
-    .chart-title { font-size: 14px; font-weight: 500; color: var(--green-deep); margin-bottom: 20px; }
-
-    /* OBSERVATIONS */
-    .obs-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .obs-item { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
-    .obs-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
-    .obs-positive { background: #e6f5ec; color: var(--scheduled); }
-    .obs-warning { background: #fff3e0; color: var(--pending); }
-    .obs-info { background: #eef2ff; color: #3a52d4; }
-    .obs-text { font-size: 13.5px; line-height: 1.6; }
-    .obs-text strong { font-weight: 600; }
-
-    /* FOOTER */
-    .report-footer { background: var(--green-deep); color: rgba(255,255,255,0.6); padding: 32px 60px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .report-footer strong { color: white; }
-
-    .footnote { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Wellspring — Weekly Report Nov 22–28 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--teal:#1a3a3a;--teal-mid:#2a5050;--gold:#c9a84c;--gold-lt:#f0e0b0;--cream:#f5f0e8;--white:#fff;--rust:#b03a2e;--green:#2d7a4f;--amber:#c9780c;--violet:#5b3a7e;--charcoal:#2d2d2d;--mid:#666;--light:#ccc;--border:#e0d8cc;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--charcoal);font-size:14px;line-height:1.6;}
+/* PASSWORD GATE */
+#pw-gate{position:fixed;inset:0;background:var(--teal);z-index:9999;display:flex;align-items:center;justify-content:center;}
+#pw-gate.hidden{display:none;}
+.pw-box{background:#fff;border-radius:16px;padding:40px 36px;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.pw-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--teal);margin-bottom:4px;}
+.pw-sub{font-size:12px;color:var(--mid);margin-bottom:20px;letter-spacing:.5px;}
+.pw-label{font-size:13px;color:var(--charcoal);margin-bottom:10px;font-weight:500;}
+.pw-input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;text-align:center;letter-spacing:3px;outline:none;transition:border .2s;}
+.pw-input:focus{border-color:var(--teal);}
+.pw-btn{margin-top:12px;width:100%;background:var(--teal);color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-family:inherit;font-weight:500;cursor:pointer;transition:background .2s;}
+.pw-btn:hover{background:var(--teal-mid);}
+.pw-error{color:var(--rust);font-size:12px;margin-top:8px;min-height:18px;}
+.pw-footer{font-size:11px;color:var(--light);margin-top:16px;}
+/* DATA NOTE BANNER */
+.data-note{background:#fff8ee;border:1.5px solid var(--amber);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:flex-start;gap:12px;font-size:11.5px;line-height:1.6;}
+.data-note-icon{font-size:17px;line-height:1.3;flex-shrink:0;}
+.data-note-body strong{color:var(--amber);}
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:0 20px 60px;}
+/* HEADER */
+.report-header{background:var(--teal);color:#fff;padding:28px 32px 22px;margin-bottom:0;}
+.rh-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.rh-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:4px;}
+.rh-sub{font-size:12px;color:rgba(255,255,255,.6);}
+.rh-meta{display:flex;gap:28px;margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;flex-wrap:wrap;}
+.rh-meta-item{font-size:11px;color:rgba(255,255,255,.55);}
+.rh-meta-item strong{display:block;font-size:12px;color:var(--gold);font-weight:500;}
+/* SECTION DIVIDER */
+.sd{display:flex;align-items:center;gap:10px;margin:28px 0 16px;}
+.sd .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sd h2{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--teal);}
+.sd .tag{font-size:11px;color:var(--mid);background:#fff;border:1px solid var(--border);border-radius:4px;padding:2px 8px;margin-left:4px;}
+/* KPI CARDS */
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px;}
+.kpi{background:#fff;border-radius:10px;padding:16px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid var(--gold);}
+.kpi .kl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-bottom:4px;}
+.kpi .kv{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--teal);line-height:1.1;}
+.kpi .ks{font-size:11px;color:var(--mid);margin-top:3px;}
+.kpi .kd{display:inline-block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;margin-top:5px;}
+.up{background:#e8f5ee;color:var(--green);}
+.dn{background:#fdecea;color:var(--rust);}
+.na{background:#f5f0e8;color:var(--mid);}
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+/* CARD */
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--teal);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:7px;}
+/* TABLE */
+.tbl-wrap{background:#fff;border-radius:10px;overflow:auto;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:16px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead th{background:var(--teal);color:#fff;padding:9px 11px;text-align:left;font-weight:500;font-size:11px;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+tbody td{padding:8px 11px;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:none;}
+.g{color:var(--green);font-weight:600;} .r{color:var(--rust);font-weight:600;} .a{color:var(--amber);font-weight:600;} .m{color:var(--mid);font-style:italic;}
+/* LEAD KPIs */
+.lead-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.lead-kpi{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid var(--teal-mid);}
+.lead-kpi .lkl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-bottom:4px;}
+.lead-kpi .lkv{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--teal);}
+.lead-kpi .lks{font-size:11px;color:var(--mid);}
+/* CHART */
+canvas{max-height:200px;}
+/* INSIGHT CARDS */
+.insight{border-radius:8px;padding:13px 15px;margin-bottom:11px;font-size:13px;line-height:1.65;}
+.insight.green{background:#e8f5ee;border-left:4px solid var(--green);}
+.insight.amber{background:#fff8ee;border-left:4px solid var(--amber);}
+.insight.rust{background:#fdecea;border-left:4px solid var(--rust);}
+.insight.violet{background:#f4f0f8;border-left:4px solid var(--violet);}
+/* SOURCE TABLE */
+.src-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0ebe2;font-size:12.5px;}
+.src-row:last-child{border-bottom:none;}
+/* DONUT */
+.donut-wrap{position:relative;max-width:160px;margin:0 auto 10px;}
+/* FOOTER */
+footer{background:var(--teal);color:rgba(255,255,255,.45);text-align:center;padding:16px;font-size:11px;}
+footer strong{color:rgba(255,255,255,.75);}
+@media(max-width:768px){.kpi-row{grid-template-columns:repeat(2,1fr);} .lead-kpi-row{grid-template-columns:repeat(2,1fr);} .two-col,.three-col{grid-template-columns:1fr;} .rh-meta{gap:16px;}}
+</style>
 </head>
 <body>
 
@@ -167,393 +98,276 @@
 <script>(function(){if(sessionStorage.getItem('ws_auth')==='1'){document.addEventListener('DOMContentLoaded',function(){document.getElementById('pw-gate').classList.add('hidden');});}})();function checkPw(){var v=document.getElementById('pw-input').value;if(v==='Wellspring123'){sessionStorage.setItem('ws_auth','1');document.getElementById('pw-gate').classList.add('hidden');}else{document.getElementById('pw-error').textContent='Incorrect password.';document.getElementById('pw-input').value='';}}document.addEventListener('DOMContentLoaded',function(){var i=document.getElementById('pw-input');if(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')checkPw();});if(sessionStorage.getItem('ws_auth')!=='1')i.focus();}});</script>
 
 <!-- HEADER -->
-<header class="report-header">
-  <div class="header-eyebrow">Weekly Performance Report</div>
-  <div class="header-title">Wellspring Therapeutic Partners</div>
-  <div class="header-subtitle">Nov 22 – Nov 28, 2026 &nbsp;&middot;&nbsp; Thanksgiving Week</div>
-  <div class="header-meta">
-    <span>Google Ads + Consultation CRM</span>
-    <span>Prepared by Damco Digital</span>
-    <span>Issued 1 Dec 2026</span>
+<div class="report-header">
+  <div class="rh-label">Weekly Performance Report — Damco Digital</div>
+  <div class="rh-title">Wellspring Therapeutic Partners</div>
+  <div class="rh-sub">Week of 22 Nov – 28 Nov 2026 &nbsp;·&nbsp; Thanksgiving Week &nbsp;·&nbsp; Prepared 2 Dec 2026</div>
+  <div class="rh-meta">
+    <div class="rh-meta-item"><strong>Account</strong>Google Ads (Search)</div>
+    <div class="rh-meta-item"><strong>Locations</strong>Troy + Clinton Twp, MI</div>
+    <div class="rh-meta-item"><strong>Google Ads Data</strong>Nov 22–28 (full week · Google Ads API)</div>
+    <div class="rh-meta-item"><strong>Consultation Data</strong>Nov 22–28 (complete)</div>
+    <div class="rh-meta-item"><strong>Prepared by</strong>Rishabh B, Damco Digital</div>
   </div>
-</header>
+</div>
 
-<main class="main">
+<div class="page">
 
-  <!-- KPI CARDS + NOTICE -->
-  <section class="section">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Consultation Leads</div>
-        <div class="kpi-value">8</div>
-        <div class="kpi-change up">+1 vs prior week (7)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Confirmed Bookings</div>
-        <div class="kpi-value">4<span style="font-size:22px;color:var(--text-muted);"> of 8</span></div>
-        <div class="kpi-change up">50% confirmed &middot; 3 pending</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Ad Spend</div>
-        <div class="kpi-value"><span class="kpi-unit">$</span>474</div>
-        <div class="kpi-change down">↓ 14% vs $553 prior week</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Cost Per Lead (Google)</div>
-        <div class="kpi-value"><span class="kpi-unit">$</span>95</div>
-        <div class="kpi-change up">↓ vs $184 prior week (5 vs 3 leads)</div>
-      </div>
-    </div>
-    <div class="notice-banner">
-      <strong>Data source: Google Ads API (complete 7-day coverage).</strong> All campaign figures are pulled directly via the Google Ads API for all weeks in this report. <strong>Consultation CRM is complete for all 8 leads.</strong> Note: Google Ads platform records 9 conversions this week; CRM shows 5 Google-attributed leads. The gap of 4 likely reflects phone-call or micro-conversion events counted separately by the pixel &mdash; worth auditing conversion actions in Google Ads.
-    </div>
-  </section>
+<!-- SECTION 1: KPI CARDS -->
+<div class="sd" style="margin-top:20px;"><span class="dot" style="background:var(--gold)"></span><h2>Key Metrics</h2><span class="tag">Week of 22 Nov – 28 Nov 2026</span></div>
 
-  <!-- GOOGLE ADS PERFORMANCE -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-number">01</span>
-      <span class="section-title">Google Ads Performance</span>
-    </div>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Campaign</th>
-            <th class="num">Source</th>
-            <th class="num">Impressions</th>
-            <th class="num">Clicks</th>
-            <th class="num">CTR</th>
-            <th class="num">Avg. CPC</th>
-            <th class="num">Spend</th>
-            <th class="num">Conv.</th>
-            <th class="num">Calls</th>
-            <th class="num">CPL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="camp-badge camp-generic">Generic Search</span></td>
-            <td class="num">API</td>
-            <td class="num">1,972</td>
-            <td class="num">75</td>
-            <td class="num">3.81%</td>
-            <td class="num">$5.61</td>
-            <td class="num">$420.83</td>
-            <td class="num">9</td>
-            <td class="num">1</td>
-            <td class="num">$46.76</td>
-          </tr>
-          <tr>
-            <td><span class="camp-badge camp-dsa">DSA</span></td>
-            <td class="num">API</td>
-            <td class="num">445</td>
-            <td class="num">24</td>
-            <td class="num">5.39%</td>
-            <td class="num">$2.20</td>
-            <td class="num">$52.91</td>
-            <td class="num">0</td>
-            <td class="num">2</td>
-            <td class="num">&mdash;</td>
-          </tr>
-          <tr class="total-row">
-            <td>Total (Nov 22–28)</td>
-            <td class="num">API</td>
-            <td class="num">2,417</td>
-            <td class="num">99</td>
-            <td class="num">4.10%</td>
-            <td class="num">$4.79</td>
-            <td class="num">$473.74</td>
-            <td class="num">9</td>
-            <td class="num">3</td>
-            <td class="num">$52.64</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="footnote">Data sourced directly from Google Ads API (GAQL), covering the full Nov 22–28 period. CPL in the total row ($52.64) is based on 9 platform-tracked conversions. CRM-based CPL is $94.75 ($473.74 &divide; 5 Google-attributed leads).</p>
-  </section>
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kl">Total Leads (CRM)</div>
+    <div class="kv">8</div>
+    <div class="ks">All sources · week complete</div>
+    <div class="kd up">↑ vs 7 prior week</div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Google Ads Leads</div>
+    <div class="kv">5</div>
+    <div class="ks">From consultation sheet</div>
+    <div class="kd up">↑ vs 3 prior week</div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Scheduling Rate</div>
+    <div class="kv">50%</div>
+    <div class="ks">4 of 8 leads booked</div>
+    <div class="kd up">↑ vs 43% prior week</div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Total Spend</div>
+    <div class="kv">$474</div>
+    <div class="ks">Full week · Google Ads API</div>
+    <div class="kd dn">↓ vs $553 prior week</div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Platform Conv.</div>
+    <div class="kv">9</div>
+    <div class="ks">Generic 9 · DSA 0</div>
+    <div class="kd dn">↓ vs 10 prior week</div>
+  </div>
+  <div class="kpi">
+    <div class="kl">CTR (blended)</div>
+    <div class="kv">4.10%</div>
+    <div class="ks">99 clicks · 2,417 impressions</div>
+    <div class="kd dn">↓ vs 4.80% prior week</div>
+  </div>
+</div>
 
-  <!-- CONSULTATION SUMMARY -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-number">02</span>
-      <span class="section-title">Consultation Lead Summary</span>
-    </div>
-    <div class="three-col" style="margin-bottom: 20px;">
-      <div class="summary-card">
-        <div class="summary-card-label">By Source</div>
-        <div class="summary-row">
-          <span><span class="source-badge source-google">Google Ads</span></span>
-          <span class="summary-row-val">5 leads &nbsp;(63%)</span>
-        </div>
-        <div class="summary-row">
-          <span><span class="source-badge source-internal">Internal</span></span>
-          <span class="summary-row-val">2 leads &nbsp;(25%)</span>
-        </div>
-        <div class="summary-row">
-          <span><span class="source-badge source-external">External</span></span>
-          <span class="summary-row-val">1 lead &nbsp;(13%)</span>
-        </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-card-label">By Schedule Status</div>
-        <div class="summary-row">
-          <span><span class="status-pill status-yes">&#10003; Confirmed</span></span>
-          <span class="summary-row-val">4 leads &nbsp;(50%)</span>
-        </div>
-        <div class="summary-row">
-          <span><span class="status-pill status-pending">&#8987; Pending</span></span>
-          <span class="summary-row-val">3 leads &nbsp;(38%)</span>
-        </div>
-        <div class="summary-row">
-          <span><span class="status-pill status-unknown">? Not entered</span></span>
-          <span class="summary-row-val">1 lead &nbsp;(13%)</span>
-        </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-card-label">By Service Requested</div>
-        <div class="summary-row">
-          <span>Psychotherapy</span>
-          <span class="summary-row-val">6</span>
-        </div>
-        <div class="summary-row">
-          <span>Medication Management</span>
-          <span class="summary-row-val">3</span>
-        </div>
-        <div class="summary-row">
-          <span>Psych Testing</span>
-          <span class="summary-row-val">1</span>
-        </div>
-      </div>
-    </div>
-    <p class="footnote">Service counts sum to more than 8 because L8 requested Psychotherapy + Medication Management + Testing simultaneously.</p>
-  </section>
+<!-- SECTION 2: CAMPAIGN TABLE + CHART -->
+<div class="sd"><span class="dot" style="background:var(--teal-mid)"></span><h2>Campaign Performance</h2><span class="tag">Nov 22–28 · Full week · Google Ads API</span></div>
 
-  <!-- LEAD DETAIL -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-number">03</span>
-      <span class="section-title">Individual Lead Detail</span>
-    </div>
-    <div class="table-wrap">
-      <table class="data-table lead-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Date</th>
-            <th>Source</th>
-            <th>Service</th>
-            <th>Zip</th>
-            <th>Presenting Issues</th>
-            <th>Scheduled</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>L1</td>
-            <td style="white-space:nowrap;">Nov 23</td>
-            <td><span class="source-badge source-google">Google Ads</span></td>
-            <td>Psychotherapy</td>
-            <td>48038</td>
-            <td style="color:var(--text-muted);font-size:12px;">Family conflict, trauma, stress, anxiety, life transitions</td>
-            <td><span class="status-pill status-yes">&#10003; Yes</span></td>
-          </tr>
-          <tr>
-            <td>L2</td>
-            <td style="white-space:nowrap;">Nov 23</td>
-            <td><span class="source-badge source-google">Google Ads</span></td>
-            <td>Medication Mgmt</td>
-            <td>48236</td>
-            <td style="color:var(--text-muted);font-size:12px;">Trauma, bipolar, PTSD</td>
-            <td><span class="status-pill status-yes">&#10003; Yes</span></td>
-          </tr>
-          <tr>
-            <td>L3</td>
-            <td style="white-space:nowrap;">Nov 23</td>
-            <td><span class="source-badge source-external">External</span></td>
-            <td>Medication Mgmt</td>
-            <td>48038</td>
-            <td style="color:var(--text-muted);font-size:12px;">ADHD, bipolar, anxiety, sleep</td>
-            <td><span class="status-pill status-pending">&#8987; Pending</span></td>
-          </tr>
-          <tr>
-            <td>L4</td>
-            <td style="white-space:nowrap;">Nov 24</td>
-            <td><span class="source-badge source-internal">Internal</span></td>
-            <td>Psychotherapy</td>
-            <td>48051</td>
-            <td style="color:var(--text-muted);font-size:12px;">Stress (Wellspring referral)</td>
-            <td><span class="status-pill status-yes">&#10003; Yes</span></td>
-          </tr>
-          <tr>
-            <td>L5</td>
-            <td style="white-space:nowrap;">Nov 24</td>
-            <td><span class="source-badge source-google">Google Ads</span></td>
-            <td>Psychotherapy</td>
-            <td>48009</td>
-            <td style="color:var(--text-muted);font-size:12px;">Trauma, stress, anxiety, grief, relationship, depression, life transition</td>
-            <td><span class="status-pill status-pending">&#8987; Pending</span></td>
-          </tr>
-          <tr>
-            <td>L6</td>
-            <td style="white-space:nowrap;">Nov 25</td>
-            <td><span class="source-badge source-google">Google Ads</span></td>
-            <td>Psychotherapy</td>
-            <td>&mdash;</td>
-            <td style="color:var(--text-muted);font-size:12px;">Self-esteem, sleep, anxiety, relationship</td>
-            <td><span class="status-pill status-pending">&#8987; Pending</span></td>
-          </tr>
-          <tr>
-            <td>L7</td>
-            <td style="white-space:nowrap;">Nov 26</td>
-            <td><span class="source-badge source-internal">Internal</span></td>
-            <td>Psychotherapy</td>
-            <td>48316</td>
-            <td style="color:var(--text-muted);font-size:12px;">EMDR (current patient referral)</td>
-            <td><span class="status-pill status-yes">&#10003; Yes</span></td>
-          </tr>
-          <tr>
-            <td>L8 &#9888;</td>
-            <td style="white-space:nowrap;">Nov 27</td>
-            <td><span class="source-badge source-google">Google Ads</span></td>
-            <td style="font-size:13px;">Psych + Med Mgmt + Testing</td>
-            <td>48310</td>
-            <td style="color:var(--text-muted);font-size:12px;">Addiction concerns, anxiety, depression, PTSD, stress, trauma &mdash; screen before scheduling</td>
-            <td><span class="status-pill status-unknown">? Not entered</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="footnote">&#9888; L8 (Nov 27, Thanksgiving): Presents with addiction/substance-use concerns &mdash; Wellspring does not offer addiction treatment. Screen carefully before booking. CRM entry is incomplete; schedule status has not been recorded.</p>
-  </section>
+<div class="two-col">
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campaign</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>Spend</th><th>Conv.</th><th>Calls</th><th>CPL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Generic Search</strong></td>
+          <td>1,972</td><td>75</td><td class="g">3.81%</td><td>$5.61</td><td>$420.83</td><td>9</td><td>1</td><td class="g">$46.76</td>
+        </tr>
+        <tr>
+          <td><strong>DSA</strong></td>
+          <td>445</td><td>24</td><td class="g">5.39%</td><td>$2.20</td><td>$52.91</td><td>0</td><td>2</td><td class="m">—</td>
+        </tr>
+        <tr style="background:#f5f0e8;font-weight:600;">
+          <td>TOTAL (7 days)</td>
+          <td>2,417</td><td>99</td><td>4.10%</td><td>$4.79</td><td>$473.74</td><td>9</td><td>3</td><td>$52.64</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>4-Week Spend &amp; CPL Trend</h3>
+    <canvas id="trendChart"></canvas>
+    <div style="font-size:10px;color:var(--mid);margin-top:8px;text-align:center;">All figures from Google Ads API · full 7-day coverage</div>
+  </div>
+</div>
 
-  <!-- 4-WEEK TREND -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-number">04</span>
-      <span class="section-title">4-Week Performance Trend</span>
-    </div>
-    <div class="two-col">
-      <div class="chart-wrap">
-        <div class="chart-title">Weekly Ad Spend (USD)</div>
-        <canvas id="spendChart" height="210"></canvas>
-      </div>
-      <div class="chart-wrap">
-        <div class="chart-title">Leads &amp; Confirmed Bookings by Week</div>
-        <canvas id="leadsChart" height="210"></canvas>
-      </div>
-    </div>
-    <p class="footnote" style="margin-top: 14px;">All spend figures sourced from the Google Ads API (full 7-day coverage). Leads and bookings are from complete CRM data.</p>
-  </section>
+<!-- SECTION 3: LEAD ANALYSIS -->
+<div class="sd" style="margin-top:8px;"><span class="dot" style="background:var(--green)"></span><h2>Lead Analysis</h2><span class="tag">Consultation sheet · 8 leads · week complete</span></div>
 
-  <!-- KEY OBSERVATIONS -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-number">05</span>
-      <span class="section-title">Key Observations</span>
+<div class="lead-kpi-row">
+  <div class="lead-kpi">
+    <div class="lkl">Total Leads</div>
+    <div class="lkv">8</div>
+    <div class="lks">All inbound sources</div>
+  </div>
+  <div class="lead-kpi">
+    <div class="lkl">Confirmed Booked</div>
+    <div class="lkv">4</div>
+    <div class="lks">50% rate · 3 pending</div>
+  </div>
+  <div class="lead-kpi">
+    <div class="lkl">Google Ads Leads</div>
+    <div class="lkv">5</div>
+    <div class="lks">2 confirmed (40%)</div>
+  </div>
+  <div class="lead-kpi">
+    <div class="lkl">Internal Referrals</div>
+    <div class="lkv">2</div>
+    <div class="lks">2 confirmed (100%)</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <!-- Source breakdown -->
+  <div class="card">
+    <h3>Scheduling by Source</h3>
+    <div class="src-row"><span>Google Ads</span><span>5 leads · 2 confirmed · <strong class="a">40%</strong></span></div>
+    <div class="src-row"><span>Internal (Wellspring / Current pt)</span><span>2 leads · 2 confirmed · <strong class="g">100%</strong></span></div>
+    <div class="src-row"><span>External / Referral</span><span>1 lead · 0 confirmed · <strong class="a">Pending</strong></span></div>
+    <div class="src-row" style="font-weight:600;border-top:1px solid var(--border);margin-top:4px;padding-top:8px;"><span>Total</span><span>8 leads · 4 confirmed · <strong>50%</strong></span></div>
+    <div style="margin-top:16px;">
+      <div class="donut-wrap"><canvas id="schedChart"></canvas></div>
     </div>
-    <ul class="obs-list">
-      <li class="obs-item">
-        <div class="obs-icon obs-positive">&#10003;</div>
-        <div class="obs-text"><strong>Solid Thanksgiving week.</strong> 8 consultation leads arrived during one of the quietest clinical weeks of the year, with 4 confirmed bookings (50%). Lead volume improved +1 over the prior week despite Nov 27 being a federal holiday. The pipeline held up well with no sign of Thanksgiving drop-off in inbound demand.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-positive">&#10003;</div>
-        <div class="obs-text"><strong>No insurance-related declines.</strong> Unlike the prior two weeks (Molina appearing twice, Blue Cross Complete introduced as a new disqualifier), there are zero insurance-triggered non-starters this week. All 3 pending leads appear to be genuine follow-up opportunities, not disqualified contacts.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-positive">&#10003;</div>
-        <div class="obs-text"><strong>Medication Management gaining traction.</strong> 3 of 8 leads (38%) requested Medication Management &mdash; L2 (confirmed booked), L3 (pending), and L8 (mixed request). This is an uptick versus prior weeks and validates the ADHD/bipolar/anxiety ad targeting in the Generic Search campaign.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-info">i</div>
-        <div class="obs-text"><strong>DSA active but zero tracked conversions.</strong> DSA spent $52.91, generated 445 impressions and 24 clicks at a strong 5.39% CTR &mdash; higher than Generic Search (3.81%) &mdash; and logged 2 phone calls. However, 0 conversions were tracked by the platform. This suggests DSA is driving calls that the web conversion tag is not capturing. Worth verifying whether the call conversion action is correctly attributed to DSA or if call tracking is missing on its landing path.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-warning">&#9888;</div>
-        <div class="obs-text"><strong>Conversion discrepancy: 9 platform vs 5 CRM leads.</strong> Google Ads reports 9 conversions; the CRM shows 5 Google-attributed consultation leads. The gap of 4 likely reflects phone calls, repeat form submissions, or micro-conversions (page views, button clicks) counted alongside primary lead conversions. Recommend auditing the active conversion actions in Google Ads to ensure only consultation form submissions and confirmed calls count as primary conversions.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-warning">&#9888;</div>
-        <div class="obs-text"><strong>L8 (Charlotte, Nov 27) &mdash; addiction concerns flagged.</strong> L8 presents with addiction/substance-use as a primary presenting concern alongside anxiety, depression, and PTSD. Wellspring does not offer addiction or substance-use treatment. Screen carefully before scheduling to avoid a no-show or early drop from mis-matched service expectations. The CRM entry is also incomplete &mdash; schedule status not recorded.</div>
-      </li>
-      <li class="obs-item">
-        <div class="obs-icon obs-info">i</div>
-        <div class="obs-text"><strong>3 pending leads need follow-up this week.</strong> L3 (Cheyenne, Nov 23), L5 (Mary, Nov 24), and L6 (Brianna, Nov 25) remain in pending status. Thanksgiving likely delayed responses &mdash; these are warm leads with no stated declines. Prioritise follow-up contact before 5 Dec to close the week's pipeline.</div>
-      </li>
-    </ul>
-  </section>
+  </div>
 
-</main>
+  <!-- Service mix + flags -->
+  <div class="card">
+    <h3>Service Mix &amp; Flags</h3>
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mid);margin-bottom:8px;">Services requested</div>
+    <div class="src-row"><span>Psychotherapy</span><span>6 leads (75%)</span></div>
+    <div class="src-row"><span>Medication Management</span><span>3 leads (38%)</span></div>
+    <div class="src-row"><span>Psych Testing</span><span>1 lead (13%)</span></div>
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mid);margin-top:14px;margin-bottom:8px;">Flags this week</div>
+    <div class="src-row"><span>Addiction concerns — not offered (L8)</span><span class="r">1 lead ⚠️</span></div>
+    <div class="src-row"><span>Schedule status not entered (L8)</span><span class="a">1 lead</span></div>
+    <div class="src-row"><span>Pending follow-up (L3, L5, L6)</span><span class="a">3 leads</span></div>
+  </div>
+</div>
 
-<footer class="report-footer">
-  <div>Wellspring Therapeutic Partners &middot; <strong>Weekly Report Nov 22–28, 2026</strong></div>
-  <div>Prepared by <strong>Damco Digital</strong> &middot; Confidential</div>
+<!-- SECTION 4: LEAD DETAIL -->
+<div class="sd"><span class="dot" style="background:var(--violet)"></span><h2>Lead Detail</h2><span class="tag">All 8 consultations</span></div>
+
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Date</th><th>Source</th><th>Service</th><th>Scheduled?</th><th>Reason / Note</th><th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>L1</td><td>23 Nov</td><td>Google Ads</td><td>Psychotherapy</td><td class="g">Yes</td><td>—</td><td class="m">Completed inquiry · Female · 21y · Family conflict, trauma, stress, anxiety · Zip 48038</td>
+      </tr>
+      <tr>
+        <td>L2</td><td>23 Nov</td><td>Google Ads</td><td>Medication Management</td><td class="g">Yes</td><td>—</td><td class="m">Phone call · Female · 22y · Trauma, bipolar, PTSD · Zip 48236</td>
+      </tr>
+      <tr>
+        <td>L3</td><td>23 Nov</td><td>External (Friend/Family)</td><td>Medication Management</td><td class="a">Pending</td><td>Awaiting follow-up</td><td class="m">Completed inquiry · Female · 29y · ADHD, bipolar, anxiety, sleep · Zip 48038</td>
+      </tr>
+      <tr>
+        <td>L4</td><td>24 Nov</td><td>Internal (Wellspring)</td><td>Psychotherapy</td><td class="g">Yes</td><td>—</td><td class="m">Completed inquiry · Male · 43y · Stress · Virtual · Zip 48051</td>
+      </tr>
+      <tr>
+        <td>L5</td><td>24 Nov</td><td>Google Ads</td><td>Psychotherapy</td><td class="a">Pending</td><td>Awaiting follow-up</td><td class="m">Completed inquiry · Female · 59y · Trauma, stress, anxiety, grief, depression, relationship · Zip 48009</td>
+      </tr>
+      <tr>
+        <td>L6</td><td>25 Nov</td><td>Google Ads</td><td>Psychotherapy</td><td class="a">Pending</td><td>Awaiting follow-up</td><td class="m">Phone call · Female · 23y · Self-esteem, sleep, anxiety, relationship · No zip</td>
+      </tr>
+      <tr>
+        <td>L7</td><td>26 Nov</td><td>Internal (Current patient)</td><td>Psychotherapy</td><td class="g">Yes</td><td>—</td><td class="m">Completed inquiry · Male · 35y · EMDR · Zip 48316</td>
+      </tr>
+      <tr>
+        <td>L8 ⚠️</td><td>27 Nov</td><td>Google Ads</td><td>Psych + Med Mgmt + Testing</td><td class="r">Not entered</td><td>Addiction concerns — not offered</td><td class="m">Completed inquiry · Female · 19y · Addiction, anxiety, depression, PTSD, trauma · Zip 48310</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 5: KEY OBSERVATIONS -->
+<div class="sd"><span class="dot" style="background:var(--charcoal)"></span><h2>Key Observations</h2></div>
+
+<div class="insight green"><strong>Solid Thanksgiving week — 8 leads with 4 confirmed bookings despite the Nov 27 federal holiday.</strong> Lead volume is up +1 on the prior week. Internal referrals (L4 from Wellspring, L7 a current patient) both converted at 100%. The pipeline held up without any sign of holiday-driven drop-off in inbound demand.</div>
+
+<div class="insight green"><strong>No insurance-related declines this week.</strong> Unlike the prior two weeks (Molina appearing twice, Blue Cross Complete appearing for the first time), there are zero insurance-triggered non-starters this week. All three pending leads (L3, L5, L6) are genuinely unreached — not disqualified contacts — and represent recoverable pipeline.</div>
+
+<div class="insight green"><strong>Medication Management demand is growing — 3 of 8 leads (38%) requested MedMgmt.</strong> L2 (confirmed booked, PTSD/bipolar/trauma), L3 (pending, ADHD/bipolar), and L8 (multi-service, pending screen). This validates ADHD/bipolar/anxiety ad targeting in the Generic Search campaign and continues the uptick seen in prior weeks.</div>
+
+<div class="insight amber"><strong>DSA spent $52.91 and drove 2 phone calls but recorded 0 platform conversions.</strong> DSA's CTR (5.39%) was actually higher than Generic Search (3.81%) this week, suggesting strong intent in its audience. The 0 conversion count despite 2 phone calls points to a call conversion tracking gap — the call conversion action may not be linked to DSA or call tracking may be missing on its landing path. Worth investigating before next week.</div>
+
+<div class="insight rust"><strong>L8 (Charlotte, 27 Nov — Thanksgiving Day) flags addiction/substance-use as a primary concern.</strong> L8 presents with addiction alongside anxiety, depression, PTSD, and trauma. Wellspring does not offer addiction or substance-use treatment. Screen carefully before scheduling to avoid a no-show or early exit from mismatched service expectations. The CRM entry is also incomplete — schedule status has not been recorded.</div>
+
+<div class="insight amber"><strong>3 pending leads need follow-up contact before 5 Dec.</strong> L3 (Cheyenne, 23 Nov), L5 (Mary, 24 Nov), and L6 (Brianna, 25 Nov) are all in pending status with no stated decline reason. Thanksgiving likely delayed responses for all three. These are warm leads — prioritise outreach this week to close the pipeline before they go cold.</div>
+
+</div><!-- /page -->
+
+<footer>
+  <strong>Wellspring Therapeutic Partners</strong> &nbsp;·&nbsp; Weekly Report 22–28 Nov 2026 &nbsp;·&nbsp;
+  Prepared by Rishabh B, Damco Digital &nbsp;·&nbsp; Confidential
 </footer>
 
 <script>
-const WEEKS = ['Nov 8–14', 'Nov 15–21', 'Nov 22–28'];
-const GRN = '#2d5a45';
-const GRN_LIGHT = '#c8e6d4';
-const GOLD = '#c9a96e';
-const GRID = '#f0ece6';
-
-const spendCtx = document.getElementById('spendChart').getContext('2d');
-new Chart(spendCtx, {
-  type: 'bar',
-  data: {
-    labels: WEEKS,
-    datasets: [{
-      label: 'Ad Spend ($)',
-      data: [370, 553, 474],
-      backgroundColor: [GRN, GRN, GOLD],
-      borderRadius: 6,
-      borderSkipped: false,
-    }]
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          label: ctx => {
-            const labels = ['$370 (Google Ads API)', '$553 (Google Ads API)', '$474 (Google Ads API)'];
-            return labels[ctx.dataIndex];
-          }
+// 4-week trend chart
+(function(){
+  const ctx = document.getElementById('trendChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Nov 1–7','Nov 8–14','Nov 15–21','Nov 22–28'],
+      datasets: [
+        {
+          label: 'Spend ($)',
+          data: [522, 370, 553, 474],
+          backgroundColor: ['rgba(26,58,58,.7)','rgba(26,58,58,.7)','rgba(26,58,58,.7)','rgba(201,168,76,.8)'],
+          borderRadius: 4,
+          yAxisID: 'y'
+        },
+        {
+          label: 'CPL ($)',
+          data: [131, 53, 55, 53],
+          type: 'line',
+          borderColor: '#c9a84c',
+          backgroundColor: 'transparent',
+          pointBackgroundColor: '#c9a84c',
+          pointRadius: 4,
+          tension: 0.3,
+          yAxisID: 'y2'
         }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {legend: {labels: {font: {family: "'DM Sans'", size: 11}, boxWidth: 12}}},
+      scales: {
+        y:  {position:'left',  ticks:{font:{size:10}, callback: v=>'$'+v}, grid:{color:'#f0ebe2'}},
+        y2: {position:'right', ticks:{font:{size:10}, callback: v=>'$'+v}, grid:{display:false}}
       }
-    },
-    scales: {
-      y: { beginAtZero: true, ticks: { callback: v => '$' + v }, grid: { color: GRID } },
-      x: { grid: { display: false } }
     }
-  }
-});
+  });
+})();
 
-const leadsCtx = document.getElementById('leadsChart').getContext('2d');
-new Chart(leadsCtx, {
-  type: 'bar',
-  data: {
-    labels: WEEKS,
-    datasets: [
-      { label: 'Total Leads', data: [9, 7, 8], backgroundColor: GRN_LIGHT, borderRadius: 4, borderSkipped: false },
-      { label: 'Confirmed Booked', data: [4, 3, 4], backgroundColor: GRN, borderRadius: 4, borderSkipped: false }
-    ]
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: { position: 'bottom', labels: { font: { size: 12 }, boxWidth: 14 } }
+// Scheduling donut
+(function(){
+  const ctx = document.getElementById('schedChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Confirmed (4)','Pending (3)','Not entered (1)'],
+      datasets: [{
+        data: [4, 3, 1],
+        backgroundColor: ['#2d7a4f','#f0c060','#e0d8cc'],
+        borderColor: ['#2d7a4f','#c9780c','#aaa'],
+        borderWidth: 1
+      }]
     },
-    scales: {
-      y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: GRID } },
-      x: { grid: { display: false } }
+    options: {
+      responsive: true,
+      cutout: '65%',
+      plugins: {
+        legend: {position:'bottom', labels:{font:{family:"'DM Sans'", size:10}, boxWidth:10}},
+        tooltip: {callbacks:{label: ctx => ctx.label + ': ' + ctx.raw + ' leads'}}
+      }
     }
-  }
-});
+  });
+})();
 </script>
-
 </body>
 </html>
